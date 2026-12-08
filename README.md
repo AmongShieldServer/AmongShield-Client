@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Among%20Us-19.1%20(PC)-3182ce?style=for-the-badge" alt="Among Us 19.1 PC">
   <img src="https://img.shields.io/badge/BepInEx-6%20IL2CPP-2b6cb0?style=for-the-badge" alt="BepInEx 6 IL2CPP">
   <img src="https://img.shields.io/badge/license-GPL--3.0-38a169?style=for-the-badge" alt="GPL-3.0">
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/AmongShieldServer/AmongShield-Client/total?style=for-the-badge&color=dd6b20&label=downloads" alt="Downloads"></a>
 </p>
 
 <p align="center">
