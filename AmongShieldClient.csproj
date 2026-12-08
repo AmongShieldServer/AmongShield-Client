@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Build: set GameDir to your Among Us folder that has BepInEx installed (and was started once, so
+    BepInEx\interop exists), e.g.
+      dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Among Us"
+    or set the AMONGUS_DIR environment variable. The DLL lands in bin\Release\.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>AmongShieldClient</AssemblyName>
+    <RootNamespace>AmongShieldClient</RootNamespace>
+    <Version>1.0.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=AmongShieldClient</PathMap>
+    <GameDir Condition="'$(GameDir)' == ''">$(AMONGUS_DIR)</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\*.dll" Exclude="$(GameDir)\BepInEx\core\dobby.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmongShield Client: anti-cheat mod for Among Us</title>
+<meta name="description" content="Free, open-source Among Us anti-cheat mod (BepInEx). Detects speed hacks, teleports, fake tasks, venting crewmates and cheat menus like Sicko and AmongUsMenu, whether you host or not. Detection only, private notices, GPL-3.0.">
+<meta name="keywords" content="Among Us anticheat mod, Among Us anti cheat, BepInEx anticheat, detect Sicko menu, detect AmongUsMenu, Among Us cheater detection, AmongShield">
+<meta property="og:title" content="AmongShield Client: the anti-cheat mod for Among Us">
+<meta property="og:description" content="Catches cheaters in your Among Us lobby, host or not. Free and open source.">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+  :root { --bg:#0b1026; --card:#171d40; --text:#ffffff; --muted:#b9c3f5; --accent:#4fd1c5; --accent2:#2b6cb0; }
+  * { box-sizing:border-box; }
+  html { overflow-x:hidden; scroll-behavior:smooth; }
+  body { margin:0; background:#05071a; color:var(--text); overflow-x:hidden;
+         font-family:"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.55; min-height:100vh; }
+  .space { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+           background:radial-gradient(ellipse at 50% 120%, #1b1150 0%, #0a0c2a 45%, #05071a 100%); }
+  .nebula { position:absolute; inset:-20%; filter:blur(40px);
+            background:
+              radial-gradient(38% 30% at 18% 22%, rgba(128,90,213,.42), transparent 70%),
+              radial-gradient(34% 28% at 82% 30%, rgba(49,151,149,.34), transparent 70%),
+              radial-gradient(40% 30% at 70% 82%, rgba(213,63,140,.22), transparent 70%),
+              radial-gradient(30% 24% at 25% 78%, rgba(66,153,225,.25), transparent 70%);
+            animation:nebula 46s ease-in-out infinite alternate; }
+  @keyframes nebula { from { transform:translate3d(-2%,-1%,0) scale(1); } to { transform:translate3d(2%,2%,0) scale(1.08) rotate(3deg); } }
+  .stars { position:absolute; inset:0; background-image:
+      radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent), radial-gradient(1px 1px at 22% 68%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 35% 30%, #fff, transparent), radial-gradient(1px 1px at 48% 88%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 61% 18%, #fff, transparent), radial-gradient(1px 1px at 74% 58%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 86% 9%, #fff, transparent), radial-gradient(1.2px 1.2px at 93% 76%, #fff, transparent),
+      radial-gradient(1px 1px at 14% 92%, #fff, transparent), radial-gradient(1.3px 1.3px at 55% 50%, #fff, transparent);
+      opacity:.75; animation:twinkle 6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity:.5; } to { opacity:.9; } }
+
+  main { position:relative; z-index:1; max-width:820px; margin:0 auto; padding:8px 16px 48px; }
+  .hero img { width:100%; height:auto; display:block; border-radius:18px; margin-top:12px;
+              box-shadow:0 16px 48px rgba(0,0,0,.5), 0 0 40px rgba(79,209,197,.12); }
+  .badges { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:18px 0 4px; }
+  .badge { font-size:.78rem; font-weight:700; letter-spacing:.04em; padding:5px 11px; border-radius:999px;
+           border:1px solid rgba(79,209,197,.45); color:var(--accent); background:rgba(10,14,40,.6); }
+  .intro { text-align:center; margin-top:14px; padding:16px 18px; border-radius:16px;
+           background:rgba(12,16,48,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .intro p { margin:6px 0; font-size:1.08rem; }
+  h2 { margin:42px 0 12px; font-size:1.45rem; text-shadow:0 0 18px rgba(79,209,197,.45); }
+  p, li, td { color:var(--muted); }
+  b, strong, th { color:var(--text); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; }
+  .grid.four { grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background:rgba(23,29,64,.68); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+          border:1px solid rgba(99,179,237,.18); border-radius:18px; padding:18px 20px;
+          box-shadow:0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+          transition:border-color .3s, box-shadow .3s, transform .3s; }
+  .card:hover { border-color:rgba(79,209,197,.45); transform:translateY(-2px); }
+  .card h3 { margin:2px 0 6px; font-size:1.08rem; }
+  .card p { margin:0; font-size:.95rem; }
+  .icon { font-size:1.6rem; }
+  .btns { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:16px; }
+  .btn { position:relative; overflow:hidden; display:block; text-align:center; text-decoration:none; font-weight:800; font-size:1.1rem;
+         padding:15px 20px; border-radius:14px; color:#071022;
+         background:linear-gradient(90deg,#4fd1c5,#63b3ed,#9f7aea); background-size:200% 100%;
+         box-shadow:0 0 24px rgba(79,209,197,.45), 0 6px 18px rgba(0,0,0,.4);
+         transition:transform .2s, box-shadow .2s, background-position .6s; }
+  .btn:hover { transform:translateY(-2px); background-position:100% 0; }
+  .btn.alt { background:rgba(10,14,40,.5); color:var(--accent); border:2px solid var(--accent); box-shadow:0 0 18px rgba(79,209,197,.25); }
+  .tablewrap { overflow-x:auto; border-radius:16px; border:1px solid rgba(99,179,237,.18); background:rgba(23,29,64,.6); }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid rgba(99,179,237,.12); }
+  th { background:rgba(10,14,40,.6); }
+  td.c, th.c { text-align:center; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  .tier { display:inline-block; min-width:26px; text-align:center; font-weight:800; border-radius:6px; padding:1px 7px; color:#071022; }
+  .ta { background:#fc8181; } .tb { background:#f6ad55; } .tc { background:#90cdf4; }
+  ol { padding-left:22px; } ol li { margin:6px 0; }
+  code { background:#0f1430; padding:2px 6px; border-radius:6px; color:var(--text); font-size:.92em; }
+  .note { font-size:.9rem; }
+  .server { margin-top:16px; border-color:rgba(159,122,234,.45); }
+  footer { text-align:center; margin-top:48px; font-size:.85rem; color:#7f8bc9; }
+  footer a, main a:not(.btn) { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .nebula, .stars { animation:none !important; } .btn, .card { transition:none; } }
+</style>
+</head>
+<body>
+<div class="space" aria-hidden="true"><div class="nebula"></div><div class="stars"></div></div>
+<main>
+  <div class="hero"><img src="assets/banner.svg" alt="AmongShield Client: the anti-cheat mod that catches cheaters, host or not" width="1280" height="400"></div>
+
+  <div class="badges">
+    <span class="badge">HOST &amp; PLAYER</span><span class="badge">DETECTION ONLY</span>
+    <span class="badge">AMONG US 19.1 · PC</span><span class="badge">BEPINEX 6</span><span class="badge">FREE · GPL-3.0</span>
+  </div>
+
+  <div class="intro">
+    <p>A free, open-source mod that watches your lobby for cheaters and <b>privately tells you who</b> is doing something an honest game can't do.</p>
+    <p><b>Host or not.</b> Official servers or custom ones. It only reads what your game already receives.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/AmongShieldServer/AmongShield-Client/releases/latest">⬇ Download for PC</a>
+      <a class="btn alt" href="https://github.com/AmongShieldServer/AmongShield-Client">View source on GitHub</a>
+    </div>
+  </div>
+
+  <h2>Why it's different</h2>
+  <div class="grid four">
+    <div class="card"><div class="icon">🧑‍🚀</div><h3>Works as a regular player</h3><p>Most anti-cheats only help the host. This one warns you in anyone's lobby.</p></div>
+    <div class="card"><div class="icon">🔒</div><h3>Detection only</h3><p>Sends nothing of its own and changes nothing other players see.</p></div>
+    <div class="card"><div class="icon">👀</div><h3>Private notices</h3><p>Warnings show only on your screen, as a chat warning and a pop-up.</p></div>
+    <div class="card"><div class="icon">📒</div><h3>Remembers cheaters</h3><p>Players caught doing the impossible go on your watch list, so you're warned when they join again.</p></div>
+  </div>
+
+  <h2>What it catches</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Cheat</th><th class="c">As a player</th><th class="c">As host</th></tr>
+    <tr><td>Known cheat menus (Sicko, AmongUsMenu, KillNetwork, ModMenuCrew)</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Speed hacks, teleporting, moving during meetings</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Venting, shapeshifting or vanishing without the role</td><td class="c">✅*</td><td class="c">✅</td></tr>
+    <tr><td>Skipped cooldowns and overstayed ability limits</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Kills from too far, by a crewmate, or while dead</td><td class="c">✅*</td><td class="c">✅</td></tr>
+    <tr><td>Fake, instant or across-the-map task completion</td><td class="c">✅*</td><td class="c">✅</td></tr>
+    <tr><td>Message floods, chat spam, chatting mid-round while alive</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Fake names, level and platform spoofing</td><td class="c">✅</td><td class="c">✅</td></tr>
+    <tr><td>Bad reports, dead or double votes</td><td class="c">·</td><td class="c">✅</td></tr>
+    <tr><td>Crewmate sabotage, forced sabotage, remote repairs</td><td class="c">·</td><td class="c">✅</td></tr>
+  </table></div>
+  <p class="note">* As a player, role checks run on Innersloth's official regions; some custom servers and modded hosts tell players fake roles on purpose. Some checks need the host because those requests only ever reach the host.</p>
+
+  <h2>How sure is it?</h2>
+  <div class="grid">
+    <div class="card"><h3><span class="tier ta">A</span> Impossible</h3><p>An unmodded game can't do it. Notice + watch list; as host, optional kick or ban.</p></div>
+    <div class="card"><h3><span class="tier tb">B</span> Almost certain</h3><p>Lag could explain one. As host, three strikes count as an A.</p></div>
+    <div class="card"><h3><span class="tier tc">C</span> Hint</h3><p>Worth a look, never acted on.</p></div>
+  </div>
+
+  <h2>Install (PC)</h2>
+  <div class="card">
+    <ol>
+      <li>Install <b>BepInEx 6 (IL2CPP, Windows x64)</b> into your Among Us folder from <a href="https://builds.bepinex.dev/projects/bepinex_be">builds.bepinex.dev</a>, then start the game once.</li>
+      <li>Download <code>AmongShieldClient.dll</code> from the <a href="https://github.com/AmongShieldServer/AmongShield-Client/releases/latest">latest release</a>.</li>
+      <li>Put it in <code>Among Us\BepInEx\plugins\</code> and start Among Us.</li>
+    </ol>
+    <p class="note">Settings: <code>BepInEx\config\amongshield.client.cfg</code>. Kicking is off by default (<code>TierAAction = Notify</code>). To remove the mod, delete the DLL.</p>
+  </div>
+
+  <div class="card server">
+    <h3>🛡️ No mod? Play on the AmongShield server</h3>
+    <p>For phones, or friends who won't install mods: the <a href="https://amongshieldserver.github.io/AmongShield/">AmongShield server</a> hides the impostor from ESP cheats, blinds zoom hacks and kicks cheaters, with no mod at all. Client and server work great together.</p>
+  </div>
+
+  <footer>
+    <p>AmongShield Client is free software under the <a href="https://github.com/AmongShieldServer/AmongShield-Client/blob/main/LICENSE">GNU GPL v3</a>. Cheat-menu identifiers from <a href="https://github.com/D1GQ/BetterAmongUs">BetterAmongUs</a>.</p>
+    <p>Not affiliated with or endorsed by Innersloth. Among Us is a trademark of Innersloth LLC.</p>
+  </footer>
+</main>
+</body>
+</html>
