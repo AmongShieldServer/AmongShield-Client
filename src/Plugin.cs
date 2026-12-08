@@ -13,6 +13,7 @@ namespace AmongShieldClient;
 // AmongShield Client: a detection-only anti-cheat for Among Us that works whether you host or not.
 // It only reads what your game receives. It sends nothing of its own and changes nothing other
 // players see; as host it can optionally kick or ban with the game's own kick button.
+// Host extra (HostVision.cs): custom crewmate/impostor vision in 0.05 steps, using the game's own settings.
 [BepInPlugin(Id, "AmongShield Client", Version)]
 public class Plugin : BasePlugin
 {
@@ -26,6 +27,10 @@ public class Plugin : BasePlugin
     internal static ConfigEntry<bool> PopupNotices;
     internal static ConfigEntry<int> SuspiciousLevel;
     internal static ConfigEntry<bool> TrustCustomServerRoles;
+    internal static ConfigEntry<bool> HostVisionEnabled;
+    internal static ConfigEntry<bool> HostVisionOnOfficial;
+    internal static ConfigEntry<float> CrewVision;
+    internal static ConfigEntry<float> ImpostorVision;
 
     public override void Load()
     {
@@ -45,6 +50,16 @@ public class Plugin : BasePlugin
         TrustCustomServerRoles = Config.Bind("Checks", "TrustCustomServerRoles", false,
             "As a non-host, run role checks (venting, killing, tasks by role) on custom servers too. Off by default: " +
             "some servers (AmongShield) and modded hosts tell players fake roles on purpose, which would cause false flags.");
+        HostVisionEnabled = Config.Bind("HostVision", "Enabled", true,
+            "When you host, in the lobby: [ and ] change crewmate vision by 0.05, Shift+[ and Shift+] change impostor vision, " +
+            "and the lobby menu's Vision settings move in 0.05 steps instead of 0.25.");
+        HostVisionOnOfficial = Config.Bind("HostVision", "AllowOnOfficialServers", false,
+            "Also allow custom vision on Innersloth's official servers. Off by default: values between the normal 0.25 steps " +
+            "are unusual there and could be seen as tampering. Use at your own risk.");
+        CrewVision = Config.Bind("HostVision", "CrewVision", 0f,
+            "Crewmate vision when you host (0.25 to 5; 0 = use the lobby menu value). Changed in-game with [ and ].");
+        ImpostorVision = Config.Bind("HostVision", "ImpostorVision", 0f,
+            "Impostor vision when you host (0.25 to 5; 0 = use the lobby menu value). Changed in-game with Shift+[ and Shift+].");
 
         var dir = Path.Combine(Paths.ConfigPath, "AmongShield");
         Directory.CreateDirectory(dir);
@@ -70,7 +85,7 @@ public class Plugin : BasePlugin
             }
             if (_h != null || (scene.name != "OnlineGame" && scene.name != "Tutorial")) return;
             _h = new Harmony(Id);
-            HookSafety.PatchAllSafe(_h, typeof(NetTap), typeof(Patches));
+            HookSafety.PatchAllSafe(_h, typeof(NetTap), typeof(Patches), typeof(HostVisionPatches));
             L.LogInfo($"active (scene {scene.name})");
         }
         catch (Exception e) { L.LogError(e); }
