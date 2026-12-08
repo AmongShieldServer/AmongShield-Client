@@ -76,6 +76,7 @@
   .ta { background:#fc8181; } .tb { background:#f6ad55; } .tc { background:#90cdf4; }
   ol { padding-left:22px; } ol li { margin:6px 0; }
   code { background:#0f1430; padding:2px 6px; border-radius:6px; color:var(--text); font-size:.92em; }
+  kbd { background:#0f1430; border:1px solid #3a4580; border-bottom-width:3px; padding:1px 7px; border-radius:6px; color:var(--text); font-family:inherit; font-size:.9em; }
   .note { font-size:.9rem; }
   .server { margin-top:16px; border-color:rgba(159,122,234,.45); }
   footer { text-align:center; margin-top:48px; font-size:.85rem; color:#7f8bc9; }
@@ -105,7 +106,7 @@
   <h2>Why it's different</h2>
   <div class="grid four">
     <div class="card"><div class="icon">🧑‍🚀</div><h3>Works as a regular player</h3><p>Most anti-cheats only help the host. This one warns you in anyone's lobby.</p></div>
-    <div class="card"><div class="icon">🔒</div><h3>Detection only</h3><p>Sends nothing of its own and changes nothing other players see.</p></div>
+    <div class="card"><div class="icon">🔒</div><h3>Detection only</h3><p>The anti-cheat sends nothing of its own and changes nothing other players see.</p></div>
     <div class="card"><div class="icon">👀</div><h3>Private notices</h3><p>Warnings show only on your screen, as a chat warning and a pop-up.</p></div>
     <div class="card"><div class="icon">📒</div><h3>Remembers cheaters</h3><p>Players caught doing the impossible go on your watch list, so you're warned when they join again.</p></div>
   </div>
@@ -131,6 +132,17 @@
     <div class="card"><h3><span class="tier ta">A</span> Impossible</h3><p>An unmodded game can't do it. Notice + watch list; as host, optional kick or ban.</p></div>
     <div class="card"><h3><span class="tier tb">B</span> Almost certain</h3><p>Lag could explain one. As host, three strikes count as an A.</p></div>
     <div class="card"><h3><span class="tier tc">C</span> Hint</h3><p>Worth a look, never acted on.</p></div>
+  </div>
+
+  <h2>Host extra: custom vision</h2>
+  <div class="card">
+    <p>The game's menu only moves vision in 0.25 steps. When you host, AmongShield Client lets you set it in <b>0.05 steps</b> (0.25x to 5x), right from the lobby:</p>
+    <ul>
+      <li><kbd>[</kbd> / <kbd>]</kbd> lower / raise <b>crewmate</b> vision</li>
+      <li><kbd>Shift</kbd> + <kbd>[</kbd> / <kbd>]</kbd> lower / raise <b>impostor</b> vision</li>
+      <li>The lobby menu's Vision settings also move in 0.05 steps</li>
+    </ul>
+    <p class="note">Your values are saved and re-applied in every lobby you host. It uses the game's own settings, so every player gets the vision you chose, with no mod needed on their side. Off on Innersloth's official servers unless you turn on <code>AllowOnOfficialServers</code>.</p>
   </div>
 
   <h2>Install (PC)</h2>

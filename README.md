@@ -27,11 +27,12 @@ Most Among Us anti-cheats only work for the **host**. AmongShield Client also pr
 you're **just a player** in someone else's lobby: if another player speed-hacks, teleports, vents as
 a crewmate, fakes their tasks or runs a known cheat menu, you get a private warning naming them.
 
-- 🔒 **Detection only.** It sends nothing of its own and changes nothing other players see.
+- 🔒 **Detection only.** The anti-cheat sends nothing of its own and changes nothing other players see.
 - 👀 **Private notices.** Warnings appear only on your screen (chat warning + pop-up). Nobody else is told.
 - 🦵 **Optional kick/ban as host.** Off by default; turn it on once you trust it.
 - 📒 **Watch list.** Players flagged for something impossible are remembered, and you're warned when they join any lobby again.
 - 🧾 **Evidence log.** Every flag is written to a log file with the details, so you can check it later.
+- 🔦 **Host extra: custom vision.** Set crewmate and impostor vision in 0.05 steps instead of 0.25 ([details](#-host-extra-custom-vision)).
 
 > Want protection that needs **no mod at all** and also hides the impostor from ESP cheats and stops zoom hacks?
 > Play on the **[AmongShield server](https://amongshieldserver.github.io/AmongShield/)**. The client mod and the server work well together.
@@ -76,6 +77,25 @@ spots) is capped at Tier B there.
 
 ---
 
+## 🔦 Host extra: custom vision
+
+The game's menu only moves vision in 0.25 steps. When you **host**, AmongShield Client lets you set it in
+**0.05 steps** (0.25x to 5x), right from the lobby:
+
+| Key | Does |
+|---|---|
+| `[` / `]` | Lower / raise **crewmate** vision |
+| `Shift` + `[` / `]` | Lower / raise **impostor** vision |
+
+The lobby menu's Vision settings also move in 0.05 steps. Your values are saved and re-applied in every
+lobby you host. It uses the game's own settings, so every player gets the vision you chose with no mod
+needed on their side.
+
+It's **off on Innersloth's official servers** unless you turn on `AllowOnOfficialServers`: vision values
+between the normal 0.25 steps are unusual there and could be seen as tampering.
+
+---
+
 ## 📥 Install
 
 **PC only** (Steam, Epic or itch.io). Consoles and phones can't run mods; use the
@@ -102,6 +122,9 @@ To remove it, delete the DLL.
 | `ChatNotices` / `PopupNotices` | `true` | Where your private warnings appear |
 | `SuspiciousLevel` | `1000` | Levels above this get a hint |
 | `TrustCustomServerRoles` | `false` | Run role checks as a player on custom servers too |
+| `HostVision.Enabled` | `true` | The custom vision keys and 0.05 menu steps when you host |
+| `HostVision.AllowOnOfficialServers` | `false` | Also allow custom vision on Innersloth's official servers |
+| `CrewVision` / `ImpostorVision` | `0` | Your saved vision values (0 = use the lobby menu value) |
 
 Files in `BepInEx\config\AmongShield\`:
 - `evidence.jsonl` is the log of every flag.
