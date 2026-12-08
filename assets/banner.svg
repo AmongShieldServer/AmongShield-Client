@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1b0f3a"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fd1c5"/>
+      <stop offset="1" stop-color="#2b6cb0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd1c5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#sky)"/>
+  <g fill="#ffffff">
+    <circle cx="80" cy="60" r="1.6" opacity=".8"/><circle cx="190" cy="320" r="1.2" opacity=".6"/>
+    <circle cx="300" cy="110" r="2" opacity=".9"/><circle cx="420" cy="360" r="1.4" opacity=".5"/>
+    <circle cx="520" cy="40" r="1.2" opacity=".7"/><circle cx="690" cy="350" r="1.8" opacity=".6"/>
+    <circle cx="760" cy="70" r="1.3" opacity=".8"/><circle cx="880" cy="300" r="1.1" opacity=".5"/>
+    <circle cx="980" cy="50" r="1.7" opacity=".9"/><circle cx="1100" cy="340" r="1.5" opacity=".6"/>
+    <circle cx="1200" cy="90" r="1.2" opacity=".7"/><circle cx="1240" cy="250" r="2" opacity=".8"/>
+    <circle cx="140" cy="200" r="1" opacity=".5"/><circle cx="620" cy="200" r="1" opacity=".4"/>
+    <circle cx="1030" cy="190" r="1.1" opacity=".5"/><circle cx="350" cy="250" r="1.3" opacity=".6"/>
+  </g>
+  <circle cx="1060" cy="420" r="150" fill="#2a2457"/>
+  <circle cx="1010" cy="380" r="22" fill="#231d4a"/><circle cx="1110" cy="330" r="14" fill="#231d4a"/>
+  <circle cx="260" cy="200" r="150" fill="url(#glow)"/>
+  <g transform="translate(180,85)">
+    <path d="M80 0 L160 30 V105 C160 160 125 200 80 225 C35 200 0 160 0 105 V30 Z" fill="url(#shield)"/>
+    <path d="M80 18 L144 42 V105 C144 150 116 184 80 205 Z" fill="#ffffff" opacity=".12"/>
+    <circle cx="76" cy="104" r="34" fill="none" stroke="#ffffff" stroke-width="13"/><path d="M101 130 L128 158" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <text x="420" y="170" font-size="84" font-weight="800" fill="#ffffff">AmongShield</text><text x="424" y="222" font-size="40" font-weight="700" fill="#4fd1c5" letter-spacing="6">CLIENT</text>
+  <text x="424" y="272" font-size="30" fill="#b9c3f5">The anti-cheat mod that catches cheaters, host or not</text>
+  <text x="424" y="318" font-size="24" fill="#4fd1c5">Detection only  ·  Free &amp; open source  ·  GPL-3.0</text>
+</svg>
